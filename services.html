@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFormation - Solutions Professionnelles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0171F9;
+            --primary-light: rgba(1, 113, 249, 0.1);
+            --secondary: #EE626B;
+            --secondary-light: rgba(238, 98, 107, 0.1);
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+    body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+/* HEADER  */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.header {
+   background-color: #0171F9;
+    color: #fff;
+     padding: 15px 0;
+ }
+.header .container {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+ }
+ 
+.logo img { 
+  height: 50px;
+   border-radius: 30px;
+ }
+ .text-center {
+    text-align: center;
+}
+.main-nav ul {
+   margin: 0; 
+   padding: 0;
+  list-style: none; 
+  display: flex; gap: 15px;
+ }
+.main-nav a {
+   padding: 10px 15px;
+    border-radius: 50px;
+     transition: background-color 0.3s ease;
+      font-weight: 500;
+     }
+.main-nav a:hover { 
+  background-color: rgba(255, 255, 255, 0.15);
+ }
+ .btn-primary {
+   background-color: #fff;
+    color: #0171F9;
+   }
+.btn-primary:hover {
+   background-color: #f8f9fa;
+   transform: translateY(-2px);
+   }
+.btn {
+   display: inline-block;
+    padding: 12px 28px;
+     border-radius: 50px;
+      border: none;
+       font-weight: 600;
+        font-size: 1rem;
+         cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.2s ease; 
+  }
+
+.btn:hover {
+    background-color: #9E4147;
+    cursor: pointer;
+}
+
+        /* Hero section améliorée */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0254c4 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/it-services-header.jpg') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero {
+            background-color: white;
+            color: var(--primary);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Services section améliorée */
+        .services {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.05);
+        }
+
+        .service-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .service-features {
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features ul {
+            list-style: none;
+        }
+
+        .service-features li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .btn-service {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: auto;
+            width: fit-content;
+        }
+
+        .btn-service:hover {
+            background-color: #0254c4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(1, 113, 249, 0.3);
+        }
+
+        /* CTA section améliorée */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .cta p {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-cta {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(90deg, #0254c4, #d4555b);
+        }
+
+        .footer {
+    background-color: #0b0d17;
+    color: #fff;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-logo-socials .logo img {
+    height: 50px;
+    margin-bottom: 20px;
+}
+.social-icons a {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #0171F9;
+}
+.footer-nav h4, .footer-contact h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #EE626B;
+}
+.footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-nav li {
+    margin-bottom: 10px;
+}
+.footer-nav a {
+    transition: color 0.3s ease;
+}
+.footer-nav a:hover {
+    color: #0171F9;
+}
+.footer-contact p {
+    margin: 0 0 10px 0;
+    color: #ccc;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #aaa;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .slogan { font-size: 2.5rem; }
+    
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-logo-socials, .footer-nav, .footer-contact {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="formations.html">Formations</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="connexion.html" class="btn btn-primary">Se connecter</a>
+        </div>
+    </header>
+
+    <!-- Hero section améliorée -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Solutions Professionnelles Innovantes</h1>
+            <p>Découvrez nos services sur mesure pour transformer votre entreprise à l'ère numérique</p>
+            <a href="services_demandes.html" class="btn-hero">Découvrir nos services</a>
+        </div>
+    </section>
+
+    <!-- Services section améliorée -->
+    <section class="services">
+        <div class="section-title">
+            <h2>Nos Services Experts</h2>
+            <p>Des solutions complètes pour répondre à tous vos besoins professionnels</p>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="images/formations.png" alt="Formations professionnelles">
+                </div>
+                <div class="service-content">
+                    <h3>Formations Professionnelles</h3>
+                    <p>Programmes de formation adaptés pour développer les compétences de vos équipes.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Formations en présentiel et à distance</li>
+                            <li>Certifications reconnues</li>
+                            <li>Programmes sur mesure</li>
+                        </ul>
+                    </div>
+                    <a href="details_formation.html" class="btn-service">
+                        En savoir plus <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="images/it.jpg" alt="Services IT">
+                </div>
+                <div class="service-content">
+                    <h3>Services Informatiques</h3>
+                    <p>Solutions technologiques complètes pour optimiser votre infrastructure.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Support technique 24/7</li>
+                            <li>Sécurité des systèmes</li>
+                            <li>Développement sur mesure</li>
+                        </ul>
+                    </div>
+                    <a href="details_it.html" class="btn-service">
+                        En savoir plus <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="images/digital-marketing.avif" alt="Marketing Digital">
+                </div>
+                <div class="service-content">
+                    <h3>Marketing Digital</h3>
+                    <p>Stratégies digitales pour accroître votre visibilité et vos conversions.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>SEO et référencement</li>
+                            <li>Publicité en ligne</li>
+                            <li>Réseaux sociaux</li>
+                        </ul>
+                    </div>
+                    <a href="details_marketing.html" class="btn-service">
+                        En savoir plus <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="images/business.webp" alt="Conseil en Business">
+                </div>
+                <div class="service-content">
+                    <h3>Conseil en Business</h3>
+                    <p>Accompagnement stratégique pour développer votre entreprise.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Stratégie de croissance</li>
+                            <li>Optimisation des processus</li>
+                            <li>Analyse de marché</li>
+                        </ul>
+                    </div>
+                    <a href="details_business.html" class="btn-service">
+                        En savoir plus <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="images/financier.jpeg" alt="Services Financiers">
+                </div>
+                <div class="service-content">
+                    <h3>Services Financiers</h3>
+                    <p>Solutions complètes pour une gestion financière optimale.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Planification financière</li>
+                            <li>Optimisation fiscale</li>
+                            <li>Gestion de trésorerie</li>
+                        </ul>
+                    </div>
+                    <a href="details_financier.html" class="btn-service">
+                        En savoir plus <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA section améliorée -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Prêt à transformer votre entreprise ?</h2>
+            <p>Contactez-nous dès aujourd'hui pour discuter de vos besoins et découvrir comment nous pouvons vous aider.</p>
+            <a href="services_demandes.html" class="btn-cta">Contactez notre équipe</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-socials">
+                    <a href="index.html" class="logo">
+                        <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+                    </a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-contact">
+                    <h4>Contactez-nous</h4>
+                    <p>contact@techformation.com</p>
+                    <p>+123 456 7890</p>
+                    <p>Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechFormation - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

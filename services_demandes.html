@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Demande de Service</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+    /* HEADER (conservé tel quel) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+   body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+    *, *::before, *::after {
+    box-sizing: inherit;
+}
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-top: 0;
+}
+h2 {
+      font-size: 1.5rem;
+      margin: 2rem 0 1rem;
+      color: #0171F9;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+ a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.header {
+   background-color: #0171F9;
+    color: #fff;
+     padding: 15px 0;
+ }
+.header .container {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+ }
+ 
+.logo img { 
+  height: 50px;
+   border-radius: 30px;
+ }
+ .text-center {
+    text-align: center;
+}
+.main-nav ul {
+   margin: 0; 
+   padding: 0;
+  list-style: none; 
+  display: flex; gap: 15px;
+ }
+.main-nav a {
+   padding: 10px 15px;
+    border-radius: 50px;
+     transition: background-color 0.3s ease;
+      font-weight: 500;
+     }
+.main-nav a:hover { 
+  background-color: rgba(255, 255, 255, 0.15);
+ }
+  .btn-primary {
+   background-color: #fff;
+    color: #0171F9;
+   }
+.btn-primary:hover {
+   background-color: #f8f9fa;
+   transform: translateY(-2px);
+   }
+.btn {
+   display: inline-block;
+    padding: 12px 28px;
+     border-radius: 50px;
+      border: none;
+       font-weight: 600;
+        font-size: 1rem;
+         cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.2s ease; 
+  }
+
+.btn:hover {
+    background-color: #9E4147;
+    cursor: pointer;
+}
+.header-title {
+        background-color: #0171F9;
+        color: #fff;
+        padding: 80px 0;
+        text-align: center; 
+        margin-bottom: 30px;
+        
+ }
+    
+
+    form {
+        max-width: 700px;
+        margin: 0 auto 60px;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 1rem;
+    }
+
+    .label-icon {
+        margin-right: 8px;
+        color: #0171F9;
+        font-size: 1rem;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="tel"],
+    form select,
+    form textarea {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 25px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+        border-color: #0171F9;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(1, 113, 249, 0.2);
+    }
+
+    form textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    form button[type="submit"] {
+        background-color: #0171F9;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        margin-top: 10px;
+    }
+
+    form button[type="submit"]:hover {
+        background-color: #1A7FF9;
+        transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .header {
+            padding: 30px 20px 0 20px;
+        }
+        
+        form {
+            padding: 25px;
+            margin: 0 20px 40px;
+        }
+        
+        h2 {
+            font-size: 1.7rem;
+            margin: 30px 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .header {
+            flex-direction: column;
+            height: auto;
+            padding: 15px;
+        }
+        
+        .headerLinks {
+            width: 100%;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        form {
+            padding: 20px 15px;
+        }
+        
+        form input,
+        form select,
+        form textarea {
+            padding: 10px 12px;
+            margin-bottom: 20px;
+        }
+    }
+.footer {
+    background-color: #0b0d17;
+    color: #fff;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-logo-socials .logo img {
+    height: 50px;
+    margin-bottom: 20px;
+}
+.social-icons a {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #0171F9;
+}
+.footer-nav h4, .footer-contact h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #EE626B;
+}
+.footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-nav li {
+    margin-bottom: 10px;
+}
+.footer-nav a {
+    transition: color 0.3s ease;
+}
+.footer-nav a:hover {
+    color: #0171F9;
+}
+.footer-contact p {
+    margin: 0 0 10px 0;
+    color: #ccc;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #aaa;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .slogan { font-size: 2.5rem; }
+    
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-logo-socials, .footer-nav, .footer-contact {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+    <!-- HEADER -->
+  <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="formations.html">Formations</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="connexion.html" class="btn btn-primary">Se connecter</a>
+        </div>
+    </header>
+    <div class="header-title">
+        <h1>Formulaire de Demande de Service</h1>
+    </div>
+      
+    <form action="backend/demande_service.php" method="POST">
+        <h2><i class="fas fa-user-circle"></i> Informations personnelles</h2>
+        <label><i class="fas fa-user label-icon"></i>Nom :</label><br>
+        <input type="text" name="nom_client"><br><br>
+
+        <label><i class="fas fa-envelope label-icon"></i>Email :</label><br>
+        <input type="email" name="email_client"><br><br>
+
+        <label><i class="fas fa-phone label-icon"></i>Numéro de téléphone :</label><br>
+        <input type="text" name="numTele_client"><br><br>
+
+        <h2><i class="fas fa-fw fa-phone"></i> Informations du service</h2>
+        <label><i class="fas fa-briefcase label-icon"></i>Titre du service :</label><br>
+        <input type="text" name="titre"><br><br>
+
+        <label><i class="fas fa-file-alt label-icon"></i>Description :</label><br>
+        <textarea name="description"></textarea><br><br>
+
+        <label><i class="fas fa-cogs label-icon"></i>Type de service :</label><br>
+        <select name="type_id">
+            <option value="1">Formations</option>
+            <option value="2">IT</option>
+            <option value="3">Marketing</option>
+            <option value="4">Business</option>
+            <option value="5">Finances</option>
+            <!-- Ajoute les autres types selon les valeurs de ta table types_services -->
+        </select><br><br>
+
+        <button type="submit">Envoyer la demande</button>
+    </form>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-socials">
+                    <a href="index.html" class="logo">
+                        <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+                    </a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-contact">
+                    <h4>Contactez-nous</h4>
+                    <p>contact@techformation.com</p>
+                    <p>+123 456 7890</p>
+                    <p>Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechFormation - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    
+    // Validation des champs
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Réinitialiser les erreurs
+        document.querySelectorAll('.error-message').forEach(el => el.remove());
+        
+        let isValid = true;
+        
+        // Validation du nom
+        const nom = form.elements['nom_client'];
+        if (!nom.value.trim()) {
+            showError(nom, 'Le nom est obligatoire');
+            isValid = false;
+        }
+        
+        // Validation de l'email
+        const email = form.elements['email_client'];
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim()) {
+            showError(email, 'L\'email est obligatoire');
+            isValid = false;
+        } else if (!emailRegex.test(email.value)) {
+            showError(email, 'Format d\'email invalide');
+            isValid = false;
+        }
+        
+        // Validation du téléphone (format Mauritanie)
+        const tel = form.elements['numTele_client'];
+        const telRegex = /^[234]\d{7}$/;
+        if (!tel.value.trim()) {
+            showError(tel, 'Le numéro de téléphone est obligatoire');
+            isValid = false;
+        } else if (!telRegex.test(tel.value)) {
+            showError(tel, 'Format invalide (doit commencer par 2,3 ou 4 et avoir 8 chiffres)');
+            isValid = false;
+        }
+        
+        // Validation du titre
+        const titre = form.elements['titre'];
+        if (!titre.value.trim()) {
+            showError(titre, 'Le titre est obligatoire');
+            isValid = false;
+        }
+        
+        // Validation de la description
+        const description = form.elements['description'];
+        if (!description.value.trim()) {
+            showError(description, 'La description est obligatoire');
+            isValid = false;
+        }
+        
+        if (isValid) {
+            // Envoi AJAX du formulaire
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                // Afficher un message de succès stylé
+                const successDiv = document.createElement('div');
+                successDiv.style.position = 'fixed';
+                successDiv.style.top = '20px';
+                successDiv.style.right = '20px';
+                successDiv.style.backgroundColor = '#4CAF50';
+                successDiv.style.color = 'white';
+                successDiv.style.padding = '15px';
+                successDiv.style.borderRadius = '5px';
+                successDiv.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
+                successDiv.style.zIndex = '1000';
+                successDiv.textContent = 'Demande envoyée avec succès!';
+                document.body.appendChild(successDiv);
+                
+                // Redirection après 3 secondes
+                setTimeout(() => {
+                    window.location.href = 'services.html';
+                }, 3000);
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Une erreur est survenue lors de l\'envoi de la demande.');
+            });
+        }
+    });
+    
+    function showError(input, message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.style.color = 'red';
+        errorDiv.style.fontSize = '0.9rem';
+        errorDiv.style.marginTop = '-20px';
+        errorDiv.style.marginBottom = '15px';
+        errorDiv.textContent = message;
+        input.parentNode.insertBefore(errorDiv, input.nextSibling);
+    }
+});
+</script>
+</body>
+</html>

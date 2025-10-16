@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails Services IT | Solutions Informatiques</title>
+    <!-- Dependencies -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* SB Admin 2 Color Palette */
+            --primary: #4e73df;
+            --primary-dark: #375a7f;
+            --secondary: #858796;
+            --success: #1cc88a;
+            --info: #36b9cc;
+            --warning: #f6c23e;
+            --danger: #e74a3b;
+            --light: #f8f9fc;
+            --dark: #5a5c69;
+            --white: #ffffff;
+            --gray-100: #f8f9fc;
+            --gray-200: #eaecf4;
+            --gray-300: #dddfeb;
+            --gray-400: #d1d3e2;
+            --gray-500: #b7b9cc;
+            --gray-600: #858796;
+            --gray-700: #6e707e;
+            --gray-800: #5a5c69;
+            --gray-900: #3a3b45;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            background-color: var(--gray-100);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header corrigé avec vérification */
+        .hero {
+            background: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(54, 185, 204, 0.8) 0%, rgba(78, 115, 223, 0.9) 100%);
+            z-index: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+            min-width: 180px;
+        }
+
+        .btn-hero.btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            color: white;
+            box-shadow: 0 4px 15px rgba(78, 115, 223, 0.3);
+        }
+
+        .btn-hero.btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(78, 115, 223, 0.4);
+            background: linear-gradient(135deg, var(--info), var(--primary));
+        }
+
+        .btn-hero.btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-hero.btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo img {
+            height: 50px;
+            transition: transform 0.3s ease;
+             border-radius: 30px;
+        }
+        
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+        
+        .header-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .header-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .header-links a:hover {
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+        
+        .header-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--warning);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .header-links a:hover::after {
+            width: 100%;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, var(--success) 0%, #17a673 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.35rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0.125rem 0.25rem 0 rgba(58, 59, 69, 0.2);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #17a673 0%, var(--success) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 0.25rem 0.5rem 0 rgba(58, 59, 69, 0.3);
+        }
+        /* Services Section */
+        .services-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose-us {
+            background-color: #f0f7ff;
+            padding: 80px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .benefit-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .benefit-text h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background: 
+                linear-gradient(rgba(1, 113, 249, 0.9)), 
+                url('images/it-contact-bg.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .btn-demande {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid white;
+            font-size: 1.1rem;
+        }
+
+        .btn-demande:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 80px 0;
+                min-height: 300px;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card {
+                flex-direction: column;
+            }
+        }
+        .footer {
+    background-color: #0b0d17;
+    color: #fff;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-logo-socials .logo img {
+    height: 50px;
+    margin-bottom: 20px;
+}
+.social-icons a {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #0171F9;
+}
+.footer-nav h4, .footer-contact h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #EE626B;
+}
+.footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-nav li {
+    margin-bottom: 10px;
+}
+.footer-nav a {
+    transition: color 0.3s ease;
+}
+.footer-nav a:hover {
+    color: #0171F9;
+}
+.footer-contact p {
+    margin: 0 0 10px 0;
+    color: #ccc;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #aaa;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .slogan { font-size: 2.5rem; }
+    
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-logo-socials, .footer-nav, .footer-contact {
+        width: 100%;
+    }
+}
+        /* Vérification image header */
+        @media (max-width: 1200px) {
+            header::before {
+                opacity: 0.3;
+            }
+        }
+     
+     /* Animations */
+     @keyframes fadeIn {
+       from {
+         opacity: 0;
+       }
+       to {
+         opacity: 1;
+       }
+     }
+     
+     @keyframes slideInLeft {
+       from {
+         opacity: 0;
+         transform: translateX(-30px);
+       }
+       to {
+         opacity: 1;
+         transform: translateX(0);
+       }
+     }
+     
+     /* Scroll to Top Button */
+     #scrollToTop {
+       position: fixed;
+       bottom: 2rem;
+       right: 2rem;
+       background: linear-gradient(135deg, var(--info) 0%, var(--primary) 100%);
+       color: white;
+       border: none;
+       border-radius: 50%;
+       width: 3rem;
+       height: 3rem;
+       font-size: 1.2rem;
+       cursor: pointer;
+       opacity: 0;
+       visibility: hidden;
+       transition: all 0.3s ease;
+       box-shadow: 0 0.25rem 0.5rem 0 rgba(58, 59, 69, 0.3);
+       z-index: 1000;
+     }
+     
+     #scrollToTop.show {
+       opacity: 1;
+       visibility: visible;
+     }
+     
+     #scrollToTop:hover {
+       transform: translateY(-3px);
+       box-shadow: 0 0.5rem 1rem 0 rgba(58, 59, 69, 0.4);
+     }
+     
+     /* Responsive Design */
+     @media (max-width: 768px) {
+       .header {
+         padding: 1rem;
+         flex-direction: column;
+         gap: 1rem;
+       }
+       
+       .header-links {
+         gap: 1rem;
+       }
+       
+       .hero {
+         padding: 4rem 1rem;
+       }
+       
+       .hero h1 {
+         font-size: 2.5rem;
+       }
+       
+       .hero p {
+         font-size: 1.2rem;
+       }
+       
+       .hero-buttons {
+         flex-direction: column;
+         align-items: center;
+       }
+       
+       .btn-hero {
+         width: 100%;
+         max-width: 280px;
+       }
+     }
+     
+     @media (max-width: 480px) {
+       .hero h1 {
+         font-size: 2rem;
+       }
+       
+       .hero p {
+         font-size: 1rem;
+       }
+       
+       .btn {
+         padding: 0.4rem 1rem;
+         font-size: 0.7rem;
+       }
+     }
+     
+     </style>
+</head>
+<body>
+    <header class="header">
+    <a href="index.html" class="logo">
+      <img src="images/entreprise.webp" alt="Marketing Digital" style="height: 50px;">
+    </a>
+    <div class="header-links">
+      <a href="index.html">Accueil</a>
+      <a href="formations.html">Formations</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="connexion.html" class="btn">Se connecter</a>
+    </div>
+  </header>
+    <!-- Header avec image de fond -->
+    <section class="hero">
+        <div class="container">
+            <h1>Solutions Informatiques</h1>
+            <p>Des services technologiques innovants pour propulser votre entreprise vers le succès numérique</p>
+            <div class="hero-buttons">
+                
+                <a href="services_demandes.html" class="btn-hero btn-secondary">Demander un devis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pourquoi choisir nos services IT ?</h2>
+                <p>Nous accompagnons les entreprises dans leur transformation digitale avec des solutions sur mesure en infrastructure, cybersécurité et cloud computing.</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Support technique 24/7</h3>
+                        <p>Assistance permanente avec des techniciens qualifiés pour résoudre vos problèmes techniques rapidement.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Conseil et audit informatique</h3>
+                        <p>Analyse approfondie de votre infrastructure pour des recommandations personnalisées et optimisées.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Sécurité des données</h3>
+                        <p>Protection avancée contre les cybermenaces avec des solutions conformes aux réglementations en vigueur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section avec images -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services IT</h2>
+                <p>Des solutions complètes et intégrées pour répondre à tous vos besoins technologiques</p>
+            </div>
+            
+            <div class="services-grid">
+                <!-- Service 1 - Gestion Réseaux -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/reseau-service.jpeg" alt="Gestion de réseau d'entreprise">
+                    </div>
+                    <div class="service-content">
+                        <h3>Gestion Réseaux</h3>
+                        <p>Infrastructure réseau optimale pour une connectivité fiable et performante dans votre entreprise.</p>
+                        
+                        <ul class="features-list">
+                            <li>Installation et configuration réseau sur mesure</li>
+                            <li>Maintenance préventive et corrective</li>
+                            <li>Optimisation des performances et du débit</li>
+                            <li>Surveillance 24/7 avec alertes en temps réel</li>
+                            <li>Gestion des accès et des droits utilisateurs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 2 - Cybersécurité -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/cybersecurite.jpg" alt="Services de cybersécurité">
+                    </div>
+                    <div class="service-content">
+                        <h3>Cybersécurité</h3>
+                        <p>Protection complète contre les cybermenaces pour sécuriser vos données sensibles et votre infrastructure.</p>
+                        
+                        <ul class="features-list">
+                            <li>Audit complet de sécurité informatique</li>
+                            <li>Protection contre malware et ransomwares</li>
+                            <li>Sécurisation des accès et authentification</li>
+                            <li>Formation des employés aux bonnes pratiques</li>
+                            <li>Mise en conformité RGPD</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Service 3 - Solutions Cloud -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/cloud.webp" alt="Solutions cloud computing">
+                    </div>
+                    <div class="service-content">
+                        <h3>Solutions Cloud</h3>
+                        <p>Migration et gestion de votre infrastructure dans le cloud pour plus de flexibilité et d'évolutivité.</p>
+                        
+                        <ul class="features-list">
+                            <li>Migration sécurisée vers le cloud</li>
+                            <li>Stockage sécurisé et redondant</li>
+                            <li>Sauvegardes automatisées et chiffrées</li>
+                            <li>Optimisation des coûts cloud</li>
+                            <li>Support technique dédié</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section avec image de fond -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Besoin d'un service informatique sur mesure ?</h2>
+            <p>Contactez-nous dès aujourd'hui pour un audit gratuit et une solution personnalisée adaptée à votre entreprise.</p>
+            <a href="services_demandes.html" class="btn-demande">Demander un devis</a>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-socials">
+                    <a href="index.html" class="logo">
+                        <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+                    </a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-contact">
+                    <h4>Contactez-nous</h4>
+                    <p>contact@techformation.com</p>
+                    <p>+123 456 7890</p>
+                    <p>Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechFormation - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Vérification du chargement de l'image d'en-tête
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.querySelector('header');
+            const headerImg = new Image();
+            
+            headerImg.src = 'images/it-services-header.jpg';
+            
+            headerImg.onerror = function() {
+                // Si l'image ne charge pas, active le fond de secours
+                header.style.background = 'var(--primary)';
+                header.style.backgroundImage = 'none';
+            };
+            
+            // Alternative pour vérifier la taille réelle
+            setTimeout(function() {
+                const bgImg = new Image();
+                bgImg.src = 'images/it-services-header.jpg';
+                
+                bgImg.onload = function() {
+                    if (this.width === 0 || this.height === 0) {
+                        header.style.background = 'var(--primary)';
+                        header.style.backgroundImage = 'none';
+                    }
+                };
+            }, 1000);
+        });
+    </script>
+  
+  <!-- Scroll to Top Button -->
+  <button id="scrollToTop" title="Retour en haut">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+  
+  <!-- JavaScript -->
+  <script>
+    // Scroll to Top functionality
+    const scrollToTopBtn = document.getElementById('scrollToTop');
+    
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
+      }
+    });
+    
+    scrollToTopBtn.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // Header animation on scroll
+    let lastScrollTop = 0;
+    const header = document.querySelector('.header');
+    
+    window.addEventListener('scroll', function() {
+      let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        header.style.transform = 'translateY(-100%)';
+      } else {
+        header.style.transform = 'translateY(0)';
+      }
+      
+      lastScrollTop = scrollTop;
+    });
+    
+    // Add smooth transitions to header
+    header.style.transition = 'transform 0.3s ease-in-out';
+  </script>
+  
+  </body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos Formations - TechFormation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+/* HEADER  */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.header {
+   background-color: #0171F9;
+    color: #fff;
+     padding: 15px 0;
+ }
+.header .container {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+ }
+ 
+.logo img { 
+  height: 50px;
+   border-radius: 30px;
+ }
+ .text-center {
+    text-align: center;
+}
+.main-nav ul {
+   margin: 0; 
+   padding: 0;
+  list-style: none; 
+  display: flex; gap: 15px;
+ }
+.main-nav a {
+   padding: 10px 15px;
+    border-radius: 50px;
+     transition: background-color 0.3s ease;
+      font-weight: 500;
+     }
+.main-nav a:hover { 
+  background-color: rgba(255, 255, 255, 0.15);
+ }
+ .btn-primary {
+   background-color: #fff;
+    color: #0171F9;
+   }
+.btn-primary:hover {
+   background-color: #f8f9fa;
+   transform: translateY(-2px);
+   }
+.btn {
+   display: inline-block;
+    padding: 12px 28px;
+     border-radius: 50px;
+      border: none;
+       font-weight: 600;
+        font-size: 1rem;
+         cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.2s ease; 
+  }
+
+.btn:hover {
+    background-color: #9E4147;
+    cursor: pointer;
+}
+.hero {
+            background:  #0254c4;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/infos.webp') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+/* Style général pour la section formations */
+.formations {
+    padding: 4rem 2rem;
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.formations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Carte de formation */
+.formation-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.formation-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.formation-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid #4e73df;
+    transition: all 0.3s ease;
+}
+
+.formation-card:hover img {
+    opacity: 0.9;
+}
+
+.formation-card h2 {
+    color: #2e59d9;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1rem 1.5rem 0.5rem;
+}
+
+.formation-card p {
+    color: #5a5c69;
+    line-height: 1.6;
+    margin: 0 1.5rem 1rem;
+    flex-grow: 1;
+}
+
+.formation-card ul {
+    margin: 0 1.5rem 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.formation-card ul li {
+    margin-bottom: 0.5rem;
+    color: #5a5c69;
+    display: flex;
+}
+
+.formation-card ul li strong {
+    color: #4e73df;
+    min-width: 120px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* Boutons */
+.formation-card .btn-details,
+.formation-card .btn-inscrire {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    margin: 0 1.5rem 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.formation-card .btn-details {
+    background-color: #f8f9fa;
+    color: #4e73df;
+    border: 2px solid #4e73df;
+}
+
+.formation-card .btn-details:hover {
+    background-color: #4e73df;
+    color: white;
+}
+
+.formation-card .btn-inscrire {
+    background-color: #4e73df;
+    color: white;
+    border: 2px solid #4e73df;
+}
+
+.formation-card .btn-inscrire:hover {
+    background-color: #2e59d9;
+    border-color: #2e59d9;
+}
+
+/* Animation d'apparition */
+.formation-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s forwards;
+}
+
+.formation-card:nth-child(1) { animation-delay: 0.1s; }
+.formation-card:nth-child(2) { animation-delay: 0.2s; }
+.formation-card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .formations {
+        padding: 2rem 1rem;
+    }
+    
+    .formations-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .formation-card {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+
+.footer {
+    background-color: #0b0d17;
+    color: #fff;
+    padding: 60px 0 20px 0;
+    margin-top: 80px;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+.footer-logo-socials .logo img {
+    height: 50px;
+    margin-bottom: 20px;
+}
+.social-icons a {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+.social-icons a:hover {
+    color: #0171F9;
+}
+.footer-nav h4, .footer-contact h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #EE626B;
+}
+.footer-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-nav li {
+    margin-bottom: 10px;
+}
+.footer-nav a {
+    transition: color 0.3s ease;
+}
+.footer-nav a:hover {
+    color: #0171F9;
+}
+.footer-contact p {
+    margin: 0 0 10px 0;
+    color: #ccc;
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    color: #aaa;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+
+@media (max-width: 768px) {
+    .main-nav { display: none; }
+    .slogan { font-size: 2.5rem; }
+    
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-logo-socials, .footer-nav, .footer-contact {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+/* Animation subtile au survol */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+
+
+  </style>
+</head>
+<body>
+  <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="formations.html">Formations</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="connexion.html" class="btn btn-primary">Se connecter</a>
+        </div>
+    </header>
+
+  <!-- Titre principal -->
+  <header class="hero">
+    <h1>Nos Formations</h1>
+    <p>Explorez nos programmes de formation professionnelle.</p>
+  </header>
+  
+  </div>
+  <!-- Section Formations -->
+  <main class="formations">
+    <div class="formations-grid">
+
+      <!-- Formation Informatique -->
+      <div class="formation-card">
+        <img src="images/infos-web.webp" alt="Formation Informatique" style="width:100%; border-radius: 8px; margin-bottom: 15px;">
+        <h2>Informatique</h2>
+        <p>Apprenez la programmation, le développement web, les bases de données et les réseaux.</p>
+        <ul>
+          <li><strong>Durée :</strong> 6 mois</li>
+          <li><strong>Certification :</strong> Oui</li>
+          <li><strong>Prochaine session :</strong> 1er Octobre 2025</li>
+          <li><strong>Frais :</strong> 2500 MRU</li>
+        </ul>
+        <a href="details_formation.html?id=informatique" class="btn-details">Voir détails</a>
+        <a href="inscription_informatique.html" class="btn-inscrire">S'inscrire</a>
+      </div>
+
+      <!-- Formation Comptabilité -->
+      <div class="formation-card">
+        <img src="images/comptabilite.jpg" alt="Formation Informatique" style="width:100%; border-radius: 8px; margin-bottom: 15px;">
+        <h2>Comptabilité</h2>
+        <p>Maîtrisez la comptabilité générale, les bilans financiers, la fiscalité et les logiciels spécialisés.</p>
+        <ul>
+          <li><strong>Durée :</strong> 4 mois</li>
+          <li><strong>Certification :</strong> Oui</li>
+          <li><strong>Prochaine session :</strong> 15 Septembre 2025</li>
+          <li><strong>Frais :</strong> 2000 MRU</li>
+        </ul>
+        <a href="details_formation.html?id=comptabilite" class="btn-details">Voir détails</a>
+        <a href="inscription_comptabilite.html" class="btn-inscrire">S'inscrire</a>
+      </div>
+
+      <!-- Formation Gestion -->
+      <div class="formation-card">
+        <img src="images/Gestion-de-projet.webp" alt="Formation Informatique" style="width:100%; border-radius: 8px; margin-bottom: 15px;">
+        <h2>Gestion</h2>
+        <p>Développez vos compétences en gestion de projet, stratégie d'entreprise et leadership.</p>
+        <ul>
+          <li><strong>Durée :</strong> 5 mois</li>
+          <li><strong>Certification :</strong> Oui</li>
+          <li><strong>Prochaine session :</strong> 10 Octobre 2025</li>
+          <li><strong>Frais :</strong> 3000 MRU</li>
+        </ul>
+        <a href="details_formation.html?id=informatique" class="btn-details">Voir détails</a>
+        <a href="inscription_gestion.html" class="btn-inscrire">S'inscrire</a>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo-socials">
+                    <a href="index.html" class="logo">
+                        <img src="images/entreprise.jpg" alt="Logo TechFormation" />
+                    </a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <nav class="footer-nav">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="footer-contact">
+                    <h4>Contactez-nous</h4>
+                    <p>contact@techformation.com</p>
+                    <p>+123 456 7890</p>
+                    <p>Nouakchott, Mauritanie</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 TechFormation - Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
